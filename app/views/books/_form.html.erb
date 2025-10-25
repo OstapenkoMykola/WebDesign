@@ -1,0 +1,59 @@
+<%= form_with(model: @book, local: true) do |form| %>
+  <% if @book.errors.any? %>
+    <div id="error_explanation">
+      <h2><%= pluralize(@book.errors.count, "error") %> заборонено збереження книги:</h2>
+      <ul>
+        <% @book.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+  
+<%= form.file_field :cover %>
+
+  <div>
+    <%= form.label :title %>
+    <%= form.text_field :title %>
+  </div>
+
+  <div>
+    <%= form.label :author %>
+    <%= form.text_field :author %>
+  </div>
+
+  <div>
+    <%= form.label :year %>
+    <%= form.number_field :year %>
+  </div>
+
+  <div>
+    <%= form.label :description %>
+    <%= form.text_area :description %>
+  </div>
+
+  <div>
+    <%= form.submit %>
+  </div>
+  
+  <div class="field">
+    <%= form.label :author_id, "Автор" %>
+    <%= form.collection_select :author_id, Author.active, :id, :name, prompt: "Виберіть автора" %>
+  </div>
+  
+  <div class="field">
+    <%= form.label :cover, "Обкладинка" %>
+    <%= form.file_field :cover %>
+  </div>
+
+<% if @book.cover_url.present? %>
+  <div class="cover-preview">
+    <p>Попередній перегляд:</p>
+    <%= image_tag @book.cover_url, style: "max-width: 200px; height: auto;" %>
+  </div>
+<% end %>
+
+  <div class="actions">
+    <%= form.submit %>
+  </div>
+<% end %>

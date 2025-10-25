@@ -1,0 +1,41 @@
+<h1>Книги</h1>
+
+<%= form_with url: books_path, method: :get, local: true do |f| %>
+  <div>
+    <%= f.label :search, "Пошук за назвою" %>
+    <%= f.text_field :search, value: params[:search] %>
+  </div>
+  <div>
+    <%= f.label :sort, "Сортувати за" %>
+    <%= f.select :sort, options_for_select([['Назвою', 'title'], ['Роком', 'year']], selected: params[:sort]) %>
+  </div>
+  <div>
+    <%= f.submit "Знайти" %>
+  </div>
+<% end %>
+
+<table>
+  <thead>
+    <tr>
+      <th>Заголовок</th>
+      <th>Автор</th>
+      <th>Рік</th>
+      <th>Дія</th>
+    </tr>
+  </thead>
+  <tbody>
+    <% @books.each do |book| %>
+      <tr>
+        <td><%= book.title %></td>
+        <td><%= book.author %></td>
+        <td><%= book.year %></td>
+        <td>
+          <%= link_to 'Редагувати', edit_book_path(book) %> |
+          <%= link_to 'Видалити', book, method: :delete, data: { confirm: 'Ви впевнені?' } %>
+        </td>
+      </tr>
+    <% end %>
+  </tbody>
+</table>
+
+<%= link_to 'Додати нову книгу', new_book_path %>

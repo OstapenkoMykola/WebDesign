@@ -1,0 +1,14 @@
+<h1>Імпорт книг з CSV</h1>
+
+<%= form_with url: books_import_path, local: true, multipart: true do |form| %>
+  <div class="field">
+    <%= form.label :file, "Виберіть CSV файл" %>
+    <%= form.file_field :file %>
+  </div>
+
+  <div class="actions">
+    <%= form.submit "Імпортувати" %>
+  </div>
+<% end %>
+
+<%= link_to 'Назад до списку книг', books_path %>
